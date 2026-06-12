@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>元宇宙旅游平台 SDK - 演示页面</title>
+  <style>
+    :root {
+      --mt-primary-color: #6366f1;
+      --mt-secondary-color: #8b5cf6;
+      --mt-accent-color: #06b6d4;
+      --mt-background-color: #ffffff;
+      --mt-text-color: #1f2937;
+      --mt-font-family: system-ui, -apple-system, sans-serif;
+      --mt-border-radius: 8px;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: var(--mt-font-family);
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      min-height: 100vh;
+      padding: 20px;
+      color: var(--mt-text-color);
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .header {
+      text-align: center;
+      color: white;
+      margin-bottom: 30px;
+      padding: 40px 20px;
+    }
+
+    .header h1 {
+      font-size: 2.5rem;
+      margin-bottom: 10px;
+      text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+    }
+
+    .header p {
+      font-size: 1.1rem;
+      opacity: 0.9;
+    }
+
+    .content-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+      margin-bottom: 20px;
+    }
+
+    @media (max-width: 768px) {
+      .content-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .card {
+      background: white;
+      border-radius: 16px;
+      padding: 24px;
+      box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+    }
+
+    .card h2 {
+      color: var(--mt-primary-color);
+      font-size: 1.3rem;
+      margin-bottom: 16px;
+      padding-bottom: 10px;
+      border-bottom: 2px solid #f3f4f6;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .card h2::before {
+      content: '';
+      display: inline-block;
+      width: 24px;
+      height: 24px;
+      background: linear-gradient(135deg, var(--mt-primary-color), var(--mt-accent-color));
+      border-radius: 6px;
+    }
+
+    .feature-list {
+      list-style: none;
+    }
+
+    .feature-list li {
+      padding: 10px 0;
+      border-bottom: 1px solid #f9fafb;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .feature-list li:last-child {
+      border-bottom: none;
+    }
+
+    .feature-icon {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+      flex-shrink: 0;
+    }
+
+    .feature-icon.space { background: #dbeafe; }
+    .feature-icon.avatar { background: #fce7f3; }
+    .feature-icon.media { background: #dbeafe; }
+    .feature-icon.interact { background: #d1fae5; }
+    .feature-icon.multiplayer { background: #fef3c7; }
+    .feature-icon.capture { background: #ede9fe; }
+    .feature-icon.analytics { background: #fee2e2; }
+    .feature-icon.config { background: #e0e7ff; }
+
+    .feature-title {
+      font-weight: 600;
+      color: #111827;
+    }
+
+    .feature-desc {
+      font-size: 0.85rem;
+      color: #6b7280;
+      margin-top: 2px;
+    }
+
+    .demo-section {
+      background: white;
+      border-radius: 16px;
+      padding: 30px;
+      box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+    }
+
+    .demo-btn {
+      background: linear-gradient(135deg, var(--mt-primary-color), var(--mt-secondary-color));
+      color: white;
+      border: none;
+      padding: 14px 32px;
+      font-size: 1rem;
+      font-weight: 600;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      width: 100%;
+      max-width: 300px;
+      display: block;
+      margin: 20px auto;
+    }
+
+    .demo-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 25px rgba(99, 102, 241, 0.4);
+    }
+
+    .demo-btn:active {
+      transform: translateY(0);
+    }
+
+    #metaverse-container {
+      width: 100%;
+      height: 400px;
+      background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+      border-radius: 12px;
+      margin: 20px 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: rgba(255,255,255,0.6);
+      font-size: 0.9rem;
+      overflow: hidden;
+      position: relative;
+    }
+
+    #metaverse-container::before {
+      content: '';
+      position: absolute;
+      width: 200%;
+      height: 200%;
+      background: radial-gradient(circle, rgba(99,102,241,0.15) 0%, transparent 70%);
+      animation: pulse 4s ease-in-out infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: translate(-25%, -25%) scale(1); opacity: 0.5; }
+      50% { transform: translate(-25%, -25%) scale(1.2); opacity: 0.8; }
+    }
+
+    .console-output {
+      background: #0f172a;
+      color: #e2e8f0;
+      padding: 20px;
+      border-radius: 12px;
+      font-family: 'Courier New', monospace;
+      font-size: 0.85rem;
+      max-height: 300px;
+      overflow-y: auto;
+      line-height: 1.6;
+      margin-top: 20px;
+    }
+
+    .console-output .log-line {
+      margin: 4px 0;
+    }
+
+    .console-output .log-info { color: #60a5fa; }
+    .console-output .log-success { color: #4ade80; }
+    .console-output .log-warning { color: #fbbf24; }
+    .console-output .log-error { color: #f87171; }
+
+    .code-block {
+      background: #1e293b;
+      color: #e2e8f0;
+      padding: 16px;
+      border-radius: 8px;
+      font-family: 'Consolas', monospace;
+      font-size: 0.85rem;
+      overflow-x: auto;
+      line-height: 1.5;
+      margin: 12px 0;
+    }
+
+    .code-block .keyword { color: #c084fc; }
+    .code-block .string { color: #4ade80; }
+    .code-block .comment { color: #64748b; }
+    .code-block .method { color: #60a5fa; }
+
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 12px;
+      margin-top: 16px;
+    }
+
+    .info-item {
+      background: #f9fafb;
+      padding: 12px;
+      border-radius: 8px;
+      border-left: 3px solid var(--mt-primary-color);
+    }
+
+    .info-label {
+      font-size: 0.75rem;
+      color: #6b7280;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .info-value {
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: #111827;
+      margin-top: 4px;
+    }
+
+    .footer {
+      text-align: center;
+      color: rgba(255,255,255,0.7);
+      margin-top: 40px;
+      padding: 20px;
+      font-size: 0.9rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <h1>🌌 元宇宙旅游平台 SDK</h1>
+      <p>轻量级虚拟导览能力 SDK · 助力旅游 App 快速嵌入元宇宙体验</p>
+    </div>
+
+    <div class="content-grid">
+      <div class="card">
+        <h2>8大核心能力模块</h2>
+        <ul class="feature-list">
+          <li>
+            <div class="feature-icon space">🗺️</div>
+            <div>
+              <div class="feature-title">空间管理 (SpaceManager)</div>
+              <div class="feature-desc">创建景点空间、加载全景点位和游览路线</div>
+            </div>
+          </li>
+          <li>
+            <div class="feature-icon avatar">🧑‍🚀</div>
+            <div>
+              <div class="feature-title">化身控制 (AvatarManager)</div>
+              <div class="feature-desc">控制游客化身移动、朝向、表情和跟随模式</div>
+            </div>
+          </li>
+          <li>
+            <div class="feature-icon media">🎧</div>
+            <div>
+              <div class="feature-title">多媒体 (MediaManager)</div>
+              <div class="feature-desc">播放讲解音频、字幕和多语言文本切换</div>
+            </div>
+          </li>
+          <li>
+            <div class="feature-icon interact">💫</div>
+            <div>
+              <div class="feature-title">互动模块 (InteractionManager)</div>
+              <div class="feature-desc">文物热点、知识问答、收藏和打卡功能</div>
+            </div>
+          </li>
+          <li>
+            <div class="feature-icon multiplayer">👥</div>
+            <div>
+              <div class="feature-title">多人同游 (MultiplayerManager)</div>
+              <div class="feature-desc">组队游览、队长带路、集合提醒和掉队提示</div>
+            </div>
+          </li>
+          <li>
+            <div class="feature-icon capture">📸</div>
+            <div>
+              <div class="feature-title">拍摄分享 (CaptureManager)</div>
+              <div class="feature=">拍照、合影、纪念卡生成和社交分享</div>
+            </div>
+          </li>
+          <li>
+            <div class="feature-icon analytics">📊</div>
+            <div>
+              <div class="feature-title">数据统计 (AnalyticsManager)</div>
+              <div class="feature-desc">停留时长、热点点击、路线完成和满意度</div>
+            </div>
+          </li>
+          <li>
+            <div class="feature-icon config">⚙️</div>
+            <div>
+              <div class="feature-title">配置管理 (ConfigManager)</div>
+              <div class="feature-desc">主题定制、票务入口、无障碍提示和离线缓存</div>
+            </div>
+          </li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h2>快速上手示例</h2>
+        <div class="code-block">
+<span class="comment">// 1. 引入SDK</span>
+<span class="keyword">import</span> { MetaverseTourSDK } <span class="keyword">from</span> <span class="string">'metaverse-tour-sdk'</span>;
+
+<span class="comment">// 2. 创建实例</span>
+<span class="keyword">const</span> sdk = <span class="keyword">new</span> <span class="method">MetaverseTourSDK</span>({
+  container: <span class="string">'#metaverse-container'</span>,
+  userId: <span class="string">'user_123'</span>,
+  language: <span class="string">'zh-CN'</span>,
+  theme: { type: <span class="string">'light'</span>, primaryColor: <span class="string">'#6366f1'</span> }
+});
+
+<span class="comment">// 3. 初始化并加载空间</span>
+<span class="keyword">await</span> sdk.<span class="method">initialize</span>(scenicSpaceData);
+
+<span class="comment">// 4. 开始使用！</span>
+sdk.<span class="method">navigateToSpot</span>(<span class="string">'spot_daming_gong'</span>);
+sdk.<span class="method">playNarration</span>(<span class="string">'narr_intro'</span>);
+        </div>
+
+        <div class="info-grid">
+          <div class="info-item">
+            <div class="info-label">支持的模块格式</div>
+            <div class="info-value">CJS / ESM / UMD</div>
+          </div>
+          <div class="info-item">
+            <div class="info-label">多语言支持</div>
+            <div class="info-value">7种语言</div>
+          </div>
+          <div class="info-item">
+            <div class="info-label">事件类型</div>
+            <div class="info-value">50+ 事件</div>
+          </div>
+          <div class="info-item">
+            <div class="info-label">TypeScript</div>
+            <div class="info-value">✓ 完全支持</div>
+          </div>
+        </div>
+
+        <h2 style="margin-top:24px;">关键特性</h2>
+        <div style="margin-top:12px; display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+          <div style="background:#f0fdf4; padding:10px; border-radius:6px; font-size:0.85rem; color:#166534;">
+            ✨ 完全类型安全
+          </div>
+          <div style="background:#eff6ff; padding:10px; border-radius:6px; font-size:0.85rem; color:#1e40af;">
+            📦 模块化设计
+          </div>
+          <div style="background:#faf5ff; padding:10px; border-radius:6px; font-size:0.85rem; color:#6b21a8;">
+            🔌 插件式扩展
+          </div>
+          <div style="background:#fef2f2; padding:10px; border-radius:6px; font-size:0.85rem; color:#991b1b;">
+            🛡️ 错误处理
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="demo-section">
+      <h2 style="color:var(--mt-primary-color); text-align:center; margin-bottom:10px;">
+        🎬 在线演示
+      </h2>
+      <p style="text-align:center; color:#6b7280; margin-bottom:20px;">
+        点击下方按钮运行完整的SDK演示流程，查看控制台输出
+      </p>
+
+      <div id="metaverse-container">
+        <div style="position:relative; z-index:1; text-align:center;">
+          <div style="font-size:4rem; margin-bottom:12px;">🏛️</div>
+          <div>元宇宙虚拟导览渲染区域</div>
+          <div style="font-size:0.8rem; margin-top:8px; opacity:0.7;">
+            可嵌入 Three.js / Babylon.js / 自研引擎
+          </div>
+        </div>
+      </div>
+
+      <button class="demo-btn" onclick="runDemo()">
+        ▶️ 运行 SDK 演示
+      </button>
+
+      <h3 style="margin-top:24px; color:#374151; font-size:1rem;">📋 控制台输出</h3>
+      <div class="console-output" id="console">
+        <div class="log-line log-info">等待运行演示...</div>
+      </div>
+    </div>
+
+    <div class="footer">
+      <p>Metaverse Tour SDK v1.0.0 · 基于 TypeScript 构建 · MIT License</p>
+    </div>
+  </div>
+
+  <script>
+    const originalLog = console.log;
+    const consoleEl = document.getElementById('console');
+
+    function appendLog(msg, type = 'info') {
+      const line = document.createElement('div');
+      line.className = `log-line log-${type}`;
+      line.textContent = msg;
+      if (consoleEl) {
+        consoleEl.appendChild(line);
+        consoleEl.scrollTop = consoleEl.scrollHeight;
+      }
+    }
+
+    console.log = function(...args) {
+      const msg = args.map(a => typeof a === 'object' ? JSON.stringify(a, null, 0) : String(a)).join(' ');
+      let type = 'info';
+      if (msg.includes('✅') || msg.includes('成功')) type = 'success';
+      else if (msg.includes('⚠️') || msg.includes('警告')) type = 'warning';
+      else if (msg.includes('❌') || msg.includes('错误') || msg.includes('失败')) type = 'error';
+      appendLog(msg, type);
+      originalLog.apply(console, args);
+    };
+
+    async function runDemo() {
+      if (consoleEl) {
+        consoleEl.innerHTML = '';
+      }
+      appendLog('正在加载演示代码...', 'info');
+      try {
+        const module = await import('./examples/demo.ts');
+        await module.runDemo();
+        appendLog('\n✅ 演示完成！查看上方详细输出', 'success');
+      } catch (e) {
+        appendLog('演示运行失败: ' + e.message, 'error');
+        appendLog('请先运行 npm install && npm run build 构建项目', 'warning');
+      }
+    }
+
+    window.runDemo = runDemo;
+  </script>
+</body>
+</html>
